@@ -1,0 +1,85 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h2 class="text-center mb-4">My Orders</h2>
+
+    <div class="row">
+
+        {% for i in orders %}
+
+        <div class="col-md-12 mb-4">
+
+            <div class="card shadow-sm p-3">
+
+                <div class="row align-items-center">
+
+                    <!-- Product Image -->
+                    <div class="col-md-2">
+                        <img src="{{ i.product.pimage.url }}"
+                             class="img-fluid"
+                             alt="{{ i.product }}">
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="col-md-5">
+
+                        <h5>{{ i.product }}</h5>
+
+                        <p class="mb-1">
+                            Price: ₹{{ i.product.pprice }}
+                        </p>
+
+                        <p class="mb-1">
+                            Quantity: {{ i.quantity }}
+                        </p>
+
+                        <p class="mb-1">
+                            Total: ₹{{ i.product.pprice|floatformat:2 }}
+                        </p>
+
+                    </div>
+
+                    <!-- Payment Status -->
+                    <div class="col-md-3">
+
+                        <span class="badge bg-success">
+                            Payment Successful
+                        </span>
+
+                    </div>
+
+                    <div class="col-md-2">
+                        <a href="{% url 'shop' %}"
+                           class="btn btn-outline-primary">
+                            Shop More
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12 text-center">
+            <h4>No Orders Found!</h4>
+            <p>You have not purchased any products yet.</p>
+
+            <a href="{% url 'shop' %}" class="btn btn-primary">
+                Start Shopping
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends 'sheader.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Edit Product</h2>
+
+    {%if msg%}
+        <div class="alert alert-success" role="alert">
+            {{ msg }}
+        </div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label>Product Category</label>
+            <select name="pcategory" class="form-control" required>
+                <option value="">Select Category</option>
+                <option value="chair">Chair</option>
+                <option value="table">Table</option>
+                <option value="sofa">Sofa</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Product Name</label>
+            <input type="text" name="pname"
+                   class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Product Price</label>
+            <input type="number" name="pprice"
+                   class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Product Description</label>
+            <textarea name="pdesc"
+                      class="form-control" required></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label>Product Image</label>
+            <input type="file" name="pimage"
+                   class="form-control" accept="image/*" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Edit Product
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
